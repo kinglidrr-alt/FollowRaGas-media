@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rudra Shorts — 1-Tap Download</title>
+<style>
+  :root {
+    --bg: #0c0c0f;
+    --card: #17171d;
+    --border: #2a2a35;
+    --text: #f5f5f7;
+    --muted: #a1a1b0;
+    --accent: #f59e0b;
+    --accent-text: #111;
+    --btn2: #262632;
+    --ok: #22c55e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 16px 40px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .title { font-size: 18px; font-weight: 700; }
+  .size { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 12px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-text); }
+  .btn-secondary { background: var(--btn2); color: var(--text); }
+  .btn-copy {
+    width: 100%;
+    background: #1f2937;
+    color: #e5e7eb;
+    padding: 11px 12px;
+    font-size: 14px;
+  }
+  .btn-copy.copied { background: var(--ok); color: #052e16; }
+  .caption {
+    background: #101015;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #d4d4dc;
+    white-space: pre-wrap;
+    margin-bottom: 10px;
+  }
+  .status {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    min-height: 16px;
+  }
+  .tip {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Rudra – The Power Within</h1>
+  <p class="sub">4 remaining TikTok Shorts (<em>Into the Infinite</em> is already live). Tap <strong>Save to Photos</strong> for the iPhone Share Sheet, or <strong>Download MP4</strong> to save directly to Files.</p>
+
+  <div id="list"></div>
+  <p class="tip">Tip: On iPhone, tapping <strong>Save to Photos</strong> fetches the video and opens the Share Sheet — just tap <strong>Save Video</strong>.</p>
+</div>
+
+<script>
+const ITEMS = [
+  {
+    num: 1,
+    title: "Shivaya",
+    file: "UXsGkiQI0wQ_0c21f3ddb7.mp4",
+    downloadName: "Rudra_01_Shivaya.mp4",
+    size: "30 MB",
+    caption: "Shivaya — feel the timeless power of Mahadev.\n\nFrom the album Rudra – The Power Within by Aabhiiram Desh.\nShivaya – original music by RaGa's Studios.\n\n#Shivaya #Rudra #Mahadev #LordShiva #ShivaTrance #DevotionalMusic #SpiritualVibes #RaGasStudios"
+  },
+  {
+    num: 2,
+    title: "Beyond This I",
+    file: "3pndTzIioWk_4bc820e030.mp4",
+    downloadName: "Rudra_02_Beyond_This_I.mp4",
+    size: "25 MB",
+    caption: "Beyond This I — rise past the ego into pure stillness.\n\nFrom the album Rudra – The Power Within by Aabhiiram Desh.\nBeyond This I – original music by RaGa's Studios.\n\n#BeyondThisI #Rudra #LordShiva #Mahadev #SpiritualMusic #MeditationVibes #Devotional #RaGasStudios"
+  },
+  {
+    num: 3,
+    title: "Fearless",
+    file: "tadYWYJc-So_2b30d2f3b9.mp4",
+    downloadName: "Rudra_03_Fearless.mp4",
+    size: "29 MB",
+    caption: "Fearless — when Rudra walks with you, nothing can shake you.\n\nFrom the album Rudra – The Power Within by Aabhiiram Desh.\nFearless – original music by RaGa's Studios.\n\n#Fearless #Rudra #Mahadev #HarHarMahadev #ShivaEnergy #DevotionalMusic #InnerStrength #RaGasStudios"
+  },
+  {
+    num: 4,
+    title: "Before Time",
+    file: "wLu6fIpcLZA_a6ce7c98ed.mp4",
+    downloadName: "Rudra_04_Before_Time.mp4",
+    size: "23 MB",
+    caption: "Before Time — ancient energy from before the beginning.\n\nFrom the album Rudra – The Power Within by Aabhiiram Desh.\nBefore Time – original music by RaGa's Studios.\n\n#BeforeTime #Rudra #LordShiva #Mahadev #ShivaMusic #SacredSound #DevotionalVibes #RaGasStudios"
+  }
+];
+
+const list = document.getElementById("list");
+ITEMS.forEach((item, idx) => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="head">
+      <div class="title">${item.num}. ${item.title}</div>
+      <div class="size">${item.size}</div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="share-${idx}">Save to Photos</button>
+      <a class="btn btn-secondary" href="${item.file}" download="${item.downloadName}">Download MP4</a>
+    </div>
+    <div class="caption" id="cap-${idx}"></div>
+    <button class="btn btn-copy" id="copy-${idx}">Copy TikTok Description</button>
+    <div class="status" id="st-${idx}"></div>
+  `;
+  list.appendChild(card);
+  document.getElementById(`cap-${idx}`).textContent = item.caption;
+
+  document.getElementById(`copy-${idx}`).addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    try {
+      await navigator.clipboard.writeText(item.caption);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = item.caption;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    btn.textContent = "Copied!";
+    btn.classList.add("copied");
+    setTimeout(() => {
+      btn.textContent = "Copy TikTok Description";
+      btn.classList.remove("copied");
+    }, 1800);
+  });
+
+  document.getElementById(`share-${idx}`).addEventListener("click", async () => {
+    const st = document.getElementById(`st-${idx}`);
+    const btn = document.getElementById(`share-${idx}`);
+    btn.disabled = true;
+    st.textContent = "Loading video…";
+    try {
+      const res = await fetch(item.file);
+      const blob = await res.blob();
+      const file = new File([blob], item.downloadName, { type: "video/mp4" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        st.textContent = "Opening Share Sheet — tap Save Video.";
+        await navigator.share({ files: [file], title: item.title });
+        st.textContent = "Done.";
+      } else {
+        st.textContent = "Starting direct download…";
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = item.downloadName;
+        a.click();
+        st.textContent = "";
+      }
+    } catch (err) {
+      if (err && err.name === "AbortError") {
+        st.textContent = "";
+      } else {
+        st.textContent = "Tap Download MP4 beside this button instead.";
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  });
+});
+</script>
+</body>
+</html>
